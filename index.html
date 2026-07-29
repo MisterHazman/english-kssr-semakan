@@ -243,6 +243,136 @@
     text-align:center;
   }
 
+  /* Section divider between downloads and unit browser */
+  .section-divider{
+    padding:22px 30px 4px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .section-divider span{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .section-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  /* Unit / point accordion */
+  .units{
+    padding:6px 14px 26px;
+  }
+  details.unit{
+    border-bottom:1px solid var(--line);
+  }
+  details.unit:last-child{border-bottom:none;}
+  details.unit > summary{
+    list-style:none;
+    cursor:pointer;
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    padding:15px 16px;
+    border-radius:8px;
+    transition:background .15s ease;
+  }
+  details.unit > summary::-webkit-details-marker{display:none;}
+  details.unit > summary:hover{background:var(--paper);}
+  details.unit > summary::before{
+    content:"▸";
+    font-size:11px;
+    color:var(--muted);
+    transition:transform .15s ease;
+    flex-shrink:0;
+  }
+  details.unit[open] > summary::before{transform:rotate(90deg);}
+  .u-name{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:15px;
+    flex-shrink:0;
+  }
+  .panel[data-year="4"] .u-name{color:var(--y4);}
+  .panel[data-year="5"] .u-name{color:var(--y5);}
+  .u-topic{
+    font-size:14px;
+    color:var(--ink);
+    flex:1;
+  }
+  .u-count{
+    font-size:11.5px;
+    color:var(--muted);
+    flex-shrink:0;
+  }
+
+  .points{
+    padding:0 10px 14px 40px;
+  }
+  details.point{
+    border-top:1px solid var(--line);
+  }
+  details.point:first-child{border-top:none;}
+  details.point > summary{
+    list-style:none;
+    cursor:pointer;
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:11px 10px;
+    border-radius:6px;
+    transition:background .15s ease;
+  }
+  details.point > summary::-webkit-details-marker{display:none;}
+  details.point > summary:hover{background:var(--paper);}
+  details.point > summary::after{
+    content:"+";
+    margin-left:auto;
+    font-size:15px;
+    color:var(--muted);
+    flex-shrink:0;
+    line-height:1.3;
+  }
+  details.point[open] > summary::after{content:"–";}
+  .badge{
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    font-weight:700;
+    color:#fff;
+    background:var(--ink);
+    opacity:.55;
+    border-radius:5px;
+    padding:2px 7px;
+    flex-shrink:0;
+    margin-top:1px;
+  }
+  .panel[data-year="4"] .badge{background:var(--y4); opacity:1;}
+  .panel[data-year="5"] .badge{background:var(--y5); opacity:1;}
+  .p-text{
+    font-size:13.5px;
+    line-height:1.5;
+  }
+  .point-body{
+    padding:2px 10px 16px 46px;
+  }
+  .point-body .placeholder{
+    margin:0 0 4px;
+    font-size:13px;
+    color:var(--ink);
+    opacity:.7;
+  }
+  .point-body .hint{
+    margin:0;
+    font-size:12px;
+    color:var(--muted);
+  }
+
   @media (max-width:560px){
     .wrap{padding:40px 16px 60px;}
     .tabs{gap:4px; padding-left:2px;}
@@ -250,6 +380,9 @@
     .tab[data-year="add"]{font-size:12.5px; padding:10px 12px 12px;}
     .doc-row{flex-wrap:wrap;}
     .dl-btn{margin-left:54px;}
+    .u-topic{flex-basis:100%; order:3;}
+    .points{padding-left:22px;}
+    .point-body{padding-left:28px;}
   }
 
   :focus-visible{
@@ -303,6 +436,438 @@
             <a class="dl-btn" href="files/year4/Year4_Grammar_Checklist.xlsx" download>Download ↓</a>
           </div>
         </div>
+
+        <div class="section-divider"><span>Browse by unit &amp; grammar point</span></div>
+        <div class="units">
+          <details class="unit">
+            <summary><span class="u-name">Unit 1</span><span class="u-topic">Where Are You From?</span><span class="u-count">6 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">1a</span><span class="p-text">Present simple for personal info: I&#x27;m from... / Where are you from?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1b</span><span class="p-text">Nationalities: I&#x27;m... / You&#x27;re...</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1c</span><span class="p-text">Adverbs of frequency: I always/usually + verb</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1d</span><span class="p-text">Present continuous (3rd person): What is he doing? He&#x27;s ...-ing</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1e</span><span class="p-text">Pronunciation: /s/ and /z/ sounds for 3rd person singular verbs</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1f</span><span class="p-text">Simple past (introduced via a poem)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 2</span><span class="u-topic">My Week</span><span class="u-count">7 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">2a</span><span class="p-text">Likes/skills: I like/love... / I&#x27;m good at...</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2b</span><span class="p-text">Questions: What&#x27;s your favourite [subject]?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2c</span><span class="p-text">How often...? + adverbs of frequency (e.g. three times a week)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2d</span><span class="p-text">Will for making predictions</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2e</span><span class="p-text">Have to (obligation) - statements, questions, negatives, 3rd person</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2f</span><span class="p-text">Imperative verbs</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2g</span><span class="p-text">Wh-questions</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 3</span><span class="u-topic">In the Past</span><span class="u-count">6 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">3a</span><span class="p-text">Past simple: regular and irregular verbs</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3b</span><span class="p-text">Past simple yes/no questions (did / was / were)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3c</span><span class="p-text">Past simple Wh-questions and statements</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3d</span><span class="p-text">Pronunciation of -ed endings</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3e</span><span class="p-text">Mixing present and past simple together</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3f</span><span class="p-text">Conjunctions: and / but</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 4</span><span class="u-topic">Celebrations</span><span class="u-count">3 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">4a</span><span class="p-text">Ordinal numbers (1st, 2nd, 3rd...)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">4b</span><span class="p-text">When...? questions; giving dates</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">4c</span><span class="p-text">Going to future for plans - statements, questions, negatives</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 5</span><span class="u-topic">Eating Right</span><span class="u-count">6 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">5a</span><span class="p-text">Phonemes (sounds)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5b</span><span class="p-text">Want/need + countable/uncountable nouns</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5c</span><span class="p-text">Countable/uncountable nouns with some/any</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5d</span><span class="p-text">How much / how many / how often...?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5e</span><span class="p-text">Would you like...? / I&#x27;d like...</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5f</span><span class="p-text">Prepositional verb: be good for</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 6</span><span class="u-topic">Invitations &amp; Activities</span><span class="u-count">5 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">6a</span><span class="p-text">Imperative statements (positive &amp; negative)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">6b</span><span class="p-text">Prepositions and question forms</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">6c</span><span class="p-text">Descriptive language in present simple</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">6d</span><span class="p-text">Gerunds (verb + -ing as a noun)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">6e</span><span class="p-text">Invitations: Would you like to come?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 7</span><span class="u-topic">Stories &amp; Ownership</span><span class="u-count">6 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">7a</span><span class="p-text">Transitive verbs + object pronouns: help me/him/her</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">7b</span><span class="p-text">Whose...? and Which...? questions</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">7c</span><span class="p-text">Possessive pronouns: mine/yours/his; possessive &#x27;s</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">7d</span><span class="p-text">Personal object pronouns: me/him</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">7e</span><span class="p-text">Indefinite pronouns: someone, everything</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">7f</span><span class="p-text">Review of past simple and question forms</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 8</span><span class="u-topic">Comparisons</span><span class="u-count">5 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">8a</span><span class="p-text">Comparative adjectives: -er than / more...than</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">8b</span><span class="p-text">Comparative questions</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">8c</span><span class="p-text">As [adjective] as [noun]</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">8d</span><span class="p-text">Vowel sound /ə/ (schwa)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">8e</span><span class="p-text">Giving reasons for preferences</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 9</span><span class="u-topic">Superlatives</span><span class="u-count">4 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">9a</span><span class="p-text">Degrees of liking: like/love/hate + gerund</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">9b</span><span class="p-text">Superlative adjectives: -est / the most... / best / worst</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">9c</span><span class="p-text">Verb + preposition: be good/bad at</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">9d</span><span class="p-text">Review of simple past tense</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 10</span><span class="u-topic">Advice &amp; Problems</span><span class="u-count">6 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">10a</span><span class="p-text">Have got: What&#x27;s the matter? I&#x27;ve got...</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">10b</span><span class="p-text">Modal verbs: should / shouldn&#x27;t / shall</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">10c</span><span class="p-text">Yes/no questions with modals: Should I...? Yes, you should.</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">10d</span><span class="p-text">Present/past simple review</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">10e</span><span class="p-text">Pronunciation and intonation</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">10f</span><span class="p-text">Final review of the whole year&#x27;s language</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
       </div>
 
       <div class="panel" data-year="5">
@@ -329,14 +894,502 @@
             <a class="dl-btn" href="files/year5/Year5_Grammar_Checklist.xlsx" download>Download ↓</a>
           </div>
         </div>
+
+        <div class="section-divider"><span>Browse by unit &amp; grammar point</span></div>
+        <div class="units">
+          <details class="unit">
+            <summary><span class="u-name">Starter</span><span class="u-topic">Getting Started</span><span class="u-count">10 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">Sa</span><span class="p-text">Present simple: affirmative and negative</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">Sb</span><span class="p-text">Subject pronouns: I, you, we, they</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">Sc</span><span class="p-text">Possessive adjectives: my, your, our</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">Sd</span><span class="p-text">Possessive &#x27;s</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">Se</span><span class="p-text">Prepositions of place: on, near, next to, at school</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">Sf</span><span class="p-text">Interrogatives with the verb &#x27;to be&#x27;</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">Sg</span><span class="p-text">Past tense verbs (introduced)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">Sh</span><span class="p-text">Continuous tense verbs (introduced)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">Si</span><span class="p-text">Question words; Nationalities (adjectives): American, Italian</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">Sj</span><span class="p-text">Conjunctions: and, but, or</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 1</span><span class="u-topic">Towns and Cities</span><span class="u-count">7 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">1a</span><span class="p-text">there&#x27;s / there are; a / an; some / any</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1b</span><span class="p-text">&#x27;To be&#x27; interrogatives: Is there...? Are there...? How many...?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1c</span><span class="p-text">Quantifiers: some, any</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1d</span><span class="p-text">Adjective opposites: dirty/clean, quiet/noisy, friendly/unfriendly, safe/dangerous, old/modern</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1e</span><span class="p-text">Comparative adjectives: quieter, friendlier, more expensive, better, worse, further</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1f</span><span class="p-text">Adverbs: quite, really, very</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">1g</span><span class="p-text">Present simple interrogatives: When&#x27;s your birthday?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 2</span><span class="u-topic">Free Time &amp; Daily Life</span><span class="u-count">6 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">2a</span><span class="p-text">Adverbs of frequency: always, usually, normally, often, sometimes, never</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2b</span><span class="p-text">Time expressions: o&#x27;clock, quarter past, half past, quarter to, a.m./p.m.</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2c</span><span class="p-text">Present simple affirmative and negative (facts and routines)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2d</span><span class="p-text">Present simple interrogatives</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2e</span><span class="p-text">Making suggestions: What&#x27;s on? What do you want to do? Let&#x27;s go to... What about...?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">2f</span><span class="p-text">Connectors: also, and, but; giving reasons with because</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 3</span><span class="u-topic">Unusual Animals</span><span class="u-count">7 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">3a</span><span class="p-text">Superlative adjectives: ugliest, rarest, most beautiful</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3b</span><span class="p-text">Comparative and superlative adjectives: weirder/weirdest, heavier/heaviest, more/most colourful</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3c</span><span class="p-text">Modal verb: can / can&#x27;t for ability</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3d</span><span class="p-text">Questions: Do you want to...? Is it...? Where are you now?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3e</span><span class="p-text">Asking, giving and refusing permission: Can I...? Yes, of course. I&#x27;m sorry, but...</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3f</span><span class="p-text">Giving examples: such as, like, for example</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">3g</span><span class="p-text">Reasoning with because</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 4</span><span class="u-topic">School Life</span><span class="u-count">6 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">4a</span><span class="p-text">Present continuous tense: affirmative and negative</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">4b</span><span class="p-text">Present simple vs present continuous tense</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">4c</span><span class="p-text">Adjective phrases: good at, great at, not good/great at</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">4d</span><span class="p-text">Interrogatives: How do you say/spell...? Can you help me with...? Can you say that again?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">4e</span><span class="p-text">Conjunction: so; such as, for example, like</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">4f</span><span class="p-text">Verbs of liking + gerund: hate, dislike, like, love + -ing</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 5</span><span class="u-topic">Food &amp; Health</span><span class="u-count">8 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">5a</span><span class="p-text">Expressing likes/dislikes: I like... / I quite/really like... / I don&#x27;t mind... / I hate...</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5b</span><span class="p-text">Quantifiers: some, any, many, much, a lot of</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5c</span><span class="p-text">Weights and prices: gram, kilo, half/quarter kilo; How much is...? It costs...</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5d</span><span class="p-text">Imperative verbs: Eat, Don&#x27;t eat, Go, Don&#x27;t go</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5e</span><span class="p-text">Verb + gerund: like/prefer/love/hate + -ing</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5f</span><span class="p-text">Would you like...? I&#x27;ll have... Anything else?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5g</span><span class="p-text">Sequencing adverbs: first, after that, next, finally</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">5h</span><span class="p-text">&#x27;be going to&#x27; (introduced); reasoning with because</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 6</span><span class="u-topic">Sports &amp; Past Events</span><span class="u-count">6 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">6a</span><span class="p-text">Simple past tense of &#x27;to be&#x27;: was/wasn&#x27;t, were/weren&#x27;t</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">6b</span><span class="p-text">Simple past tense: regular and irregular verbs</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">6c</span><span class="p-text">Past time expressions: last (day/month/year), in (month/year), on (day), ago</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">6d</span><span class="p-text">Present vs past tense: do/did, is/was</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">6e</span><span class="p-text">Coordinating conjunction: and</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">6f</span><span class="p-text">Noun suffixes: -er, -or (e.g. winner, competitor)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 7</span><span class="u-topic">Describing People</span><span class="u-count">6 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">7a</span><span class="p-text">Simple past tense affirmative and negative: had/didn&#x27;t have</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">7b</span><span class="p-text">Simple past tense interrogatives: When, What, Where, How was/did...? Did he...?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">7c</span><span class="p-text">Simple past tense irregular verbs: went, saw, left, had, got, grew up, spoke</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">7d</span><span class="p-text">Prepositional phrases: at the back/front, in the middle, on the left/right, next to</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">7e</span><span class="p-text">Present vs past tense: What can I do? Why don&#x27;t you...? When did you first...?</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">7f</span><span class="p-text">There is / There are</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+          <details class="unit">
+            <summary><span class="u-name">Unit 8</span><span class="u-topic">Travel &amp; Future Plans</span><span class="u-count">6 points</span></summary>
+            <div class="points">
+              <details class="point">
+                <summary><span class="badge">8a</span><span class="p-text">Present simple affirmative: I think we need... It depends where... It&#x27;s good to have...</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">8b</span><span class="p-text">&#x27;be going to&#x27; + verb: affirmative, negative, interrogative (future plans)</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">8c</span><span class="p-text">&#x27;Will/won&#x27;t&#x27; for predictions</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">8d</span><span class="p-text">Combining &#x27;going to&#x27; and &#x27;will/won&#x27;t&#x27;</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">8e</span><span class="p-text">Superlative adjectives: scariest, fastest, most exciting, most dangerous</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+              <details class="point">
+                <summary><span class="badge">8f</span><span class="p-text">Prepositional phrases: in the north/south/east/west</span></summary>
+                <div class="point-body">
+                  <p class="placeholder">No materials added yet for this point.</p>
+                  <p class="hint">Add a worksheet, slide deck or note here — see README.md for how.</p>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
       </div>
 
       <div class="panel" data-year="add">
         <div class="empty-note">
-          Adding Year 6, or more Year 4/5 materials, is just three steps:<br><br>
+          Adding Year 6, or filling in materials for an existing grammar point, is just a
+          few steps:<br><br>
           1. Drop the file into <code>files/year6/</code> (make the folder if it isn't there yet).<br>
-          2. Copy one of the existing tab buttons and doc-row blocks in <code>index.html</code>, and change the year number, title and file path.<br>
-          3. Save and re-upload — no other setup needed.<br><br>
+          2. To attach it to a specific point (e.g. 1a), open that point in the accordion above,
+          find the matching <code>&lt;details class="point"&gt;</code> block in <code>index.html</code>,
+          and add a download link inside its <code>point-body</code>.<br>
+          3. To add a whole new year, copy one tab button, one panel block, and its unit/point
+          accordion in <code>index.html</code>.<br>
+          4. Save and re-upload — no other setup needed.<br><br>
           The full walkthrough with copy-paste snippets is in <code>README.md</code>.
         </div>
       </div>

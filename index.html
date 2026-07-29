@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Resource Shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F3EA;
+    --paper-deep:#EFE8D6;
+    --ink:#1F2A44;
+    --muted:#6B7280;
+    --line:#E1D8BE;
+    --card:#FFFFFF;
+    --y4:#2F6F4E;
+    --y4-soft:#E7F0EA;
+    --y5:#4C5B8C;
+    --y5-soft:#E9EBF3;
+    --future:#9C8558;
+    --future-soft:#F1EBDD;
+    --radius:10px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:56px 24px 80px;
+  }
+
+  header{
+    margin-bottom:44px;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(30px,4.5vw,44px);
+    line-height:1.1;
+    margin:0 0 12px;
+    letter-spacing:-.01em;
+  }
+  header p{
+    color:var(--muted);
+    font-size:15.5px;
+    max-width:52ch;
+    margin:0;
+    line-height:1.55;
+  }
+  header .edit-hint{
+    margin-top:14px;
+    font-size:12.5px;
+    color:var(--muted);
+    border-left:2px solid var(--line);
+    padding-left:10px;
+  }
+  header .edit-hint code{
+    background:var(--paper-deep);
+    padding:1px 6px;
+    border-radius:4px;
+    font-size:12px;
+  }
+
+  /* Folder tabs */
+  .tabs{
+    display:flex;
+    gap:6px;
+    align-items:flex-end;
+    padding-left:8px;
+  }
+  .tab{
+    position:relative;
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:16px;
+    padding:12px 22px 14px;
+    border-radius:10px 10px 0 0;
+    cursor:pointer;
+    color:var(--card);
+    opacity:.55;
+    transform:translateY(6px);
+    transition:transform .18s ease, opacity .18s ease;
+    user-select:none;
+  }
+  .tab .n{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    opacity:.8;
+    margin-bottom:2px;
+  }
+  .tab:hover{opacity:.8; transform:translateY(2px);}
+  .tab.active{
+    opacity:1;
+    transform:translateY(0);
+    box-shadow:0 -2px 0 rgba(0,0,0,.02) inset;
+  }
+  .tab[data-year="4"]{background:var(--y4);}
+  .tab[data-year="5"]{background:var(--y5);}
+  .tab[data-year="add"]{
+    background:var(--future);
+    font-size:14px;
+    opacity:.85;
+  }
+  .tab[data-year="add"]:hover{opacity:1;}
+
+  /* Folder body */
+  .folder{
+    background:var(--card);
+    border-radius:0 var(--radius) var(--radius) var(--radius);
+    box-shadow:0 1px 2px rgba(31,42,68,.04), 0 12px 28px rgba(31,42,68,.06);
+    overflow:hidden;
+  }
+  .folder-head{
+    padding:26px 30px 20px;
+    border-bottom:1px solid var(--line);
+  }
+  .folder-head h2{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:22px;
+    margin:0 0 6px;
+  }
+  .folder-head p{
+    margin:0;
+    color:var(--muted);
+    font-size:14px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:100px;
+    margin-bottom:10px;
+  }
+  .panel[data-year="4"] .tag{background:var(--y4-soft); color:var(--y4);}
+  .panel[data-year="5"] .tag{background:var(--y5-soft); color:var(--y5);}
+
+  .doc-list{
+    padding:8px 14px 20px;
+  }
+  .doc-row{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:16px 16px;
+    border-radius:8px;
+    transition:background .15s ease;
+  }
+  .doc-row:hover{background:var(--paper);}
+  .doc-row + .doc-row{border-top:1px solid var(--line);}
+
+  .doc-icon{
+    width:38px;
+    height:38px;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.02em;
+    flex-shrink:0;
+    color:#fff;
+  }
+  .doc-icon.docx{background:#2B579A;}
+  .doc-icon.xlsx{background:#1D6F42;}
+
+  .doc-info{flex:1; min-width:0;}
+  .doc-info h3{
+    margin:0 0 3px;
+    font-size:15px;
+    font-weight:600;
+  }
+  .doc-info p{
+    margin:0;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  .dl-btn{
+    flex-shrink:0;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--paper-deep);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:100px;
+    text-decoration:none;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .dl-btn:hover{background:#fff; border-color:#c9bd97; transform:translateY(-1px);}
+
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  .empty-note{
+    padding:34px 30px 40px;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6;
+  }
+  .empty-note code{
+    background:var(--paper-deep);
+    padding:1px 6px;
+    border-radius:4px;
+    font-size:12.5px;
+  }
+
+  footer{
+    margin-top:40px;
+    color:var(--muted);
+    font-size:12.5px;
+    text-align:center;
+  }
+
+  @media (max-width:560px){
+    .wrap{padding:40px 16px 60px;}
+    .tabs{gap:4px; padding-left:2px;}
+    .tab{padding:10px 14px 12px; font-size:14px;}
+    .tab[data-year="add"]{font-size:12.5px; padding:10px 12px 12px;}
+    .doc-row{flex-wrap:wrap;}
+    .dl-btn{margin-left:54px;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--ink);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Personal reference library</div>
+      <h1>English Resource Shelf</h1>
+      <p>Every scheme of work, checklist and worksheet in one place, sorted by year — open the right folder, grab the file, get back to teaching.</p>
+      <div class="edit-hint">Just for you: rename this page and swap in your own files by editing <code>index.html</code> — see the <code>README.md</code> that came with this site for the two-minute walkthrough.</div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="School years">
+      <div class="tab active" data-year="4" role="tab" aria-selected="true" tabindex="0">
+        <span class="n">Year</span>4
+      </div>
+      <div class="tab" data-year="5" role="tab" aria-selected="false" tabindex="0">
+        <span class="n">Year</span>5
+      </div>
+      <div class="tab" data-year="add" role="tab" aria-selected="false" tabindex="0">+ Add a year</div>
+    </nav>
+
+    <section class="folder">
+
+      <div class="panel active" data-year="4">
+        <div class="folder-head">
+          <span class="tag">10 units</span>
+          <h2>Year 4 — Grammar &amp; Materials</h2>
+          <p>Language/grammar focus checklist, mapped unit by unit across the school year.</p>
+        </div>
+        <div class="doc-list">
+          <div class="doc-row">
+            <div class="doc-icon docx">W</div>
+            <div class="doc-info">
+              <h3>Grammar Focus Checklist</h3>
+              <p>Printable, tick-box version — grouped by unit with a notes page</p>
+            </div>
+            <a class="dl-btn" href="files/year4/Year4_Grammar_Checklist.docx" download>Download ↓</a>
+          </div>
+          <div class="doc-row">
+            <div class="doc-icon xlsx">X</div>
+            <div class="doc-info">
+              <h3>Grammar Focus Tracker</h3>
+              <p>Spreadsheet version — check off each point as you teach it</p>
+            </div>
+            <a class="dl-btn" href="files/year4/Year4_Grammar_Checklist.xlsx" download>Download ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-year="5">
+        <div class="folder-head">
+          <span class="tag">Starter + 8 units</span>
+          <h2>Year 5 — Grammar &amp; Materials</h2>
+          <p>Language/grammar focus checklist, mapped unit by unit across the school year.</p>
+        </div>
+        <div class="doc-list">
+          <div class="doc-row">
+            <div class="doc-icon docx">W</div>
+            <div class="doc-info">
+              <h3>Grammar Focus Checklist</h3>
+              <p>Printable, tick-box version — grouped by unit with a notes page</p>
+            </div>
+            <a class="dl-btn" href="files/year5/Year5_Grammar_Checklist.docx" download>Download ↓</a>
+          </div>
+          <div class="doc-row">
+            <div class="doc-icon xlsx">X</div>
+            <div class="doc-info">
+              <h3>Grammar Focus Tracker</h3>
+              <p>Spreadsheet version — check off each point as you teach it</p>
+            </div>
+            <a class="dl-btn" href="files/year5/Year5_Grammar_Checklist.xlsx" download>Download ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-year="add">
+        <div class="empty-note">
+          Adding Year 6, or more Year 4/5 materials, is just three steps:<br><br>
+          1. Drop the file into <code>files/year6/</code> (make the folder if it isn't there yet).<br>
+          2. Copy one of the existing tab buttons and doc-row blocks in <code>index.html</code>, and change the year number, title and file path.<br>
+          3. Save and re-upload — no other setup needed.<br><br>
+          The full walkthrough with copy-paste snippets is in <code>README.md</code>.
+        </div>
+      </div>
+
+    </section>
+
+    <footer>Built to keep every worksheet one click away.</footer>
+  </div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab => {
+    const activate = () => {
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      document.querySelector('.panel[data-year="'+tab.dataset.year+'"]').classList.add('active');
+    };
+    tab.addEventListener('click', activate);
+    tab.addEventListener('keydown', e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); activate(); } });
+  });
+</script>
+</body>
+</html>
